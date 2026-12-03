@@ -779,7 +779,7 @@
     margin: 40px auto 0;
     padding: 48px;
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1px 1fr 1px 1fr;
     gap: 40px;
   }
 
@@ -1936,6 +1936,84 @@ html:not([data-theme="dark"]) .hiw-anim {        /* paper follows: drop the fade
   .hiw-anim .hiw-steps::after, .hiw-anim .step-num::before, .hiw-anim .step-num::after { opacity: 0; }
   .hiw-anim .step-title { opacity: 1; }
 }
+
+  /* ─── S.I.N.S. INTERACTIVE PILLARS (approved 2026-12-03) ─── */
+  #framework .sx{--ac:#146B4E;--st:#4A4F55;--cd:#FFFFFF;--tx:#111315;--mu:#5B6066;--bd:#E0E0DC;--gh:#F0F0EC;--cr:#9E1B23;--stp:#9E1B23;max-width:1200px;margin:0 auto}
+  [data-theme="dark"] #framework .sx{--ac:#45B781;--st:#9AA2AA;--cd:#181B1E;--tx:#E8EBE6;--mu:#A9B0B7;--bd:rgba(255,255,255,.14);--gh:rgba(255,255,255,.05);--stp:#E0525B}
+  .sx-bar{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;border-top:1px solid var(--bd);padding-top:20px;margin:0 0 32px}
+  .sx-legend{display:flex;align-items:center;gap:12px;font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.04em;color:var(--tx)}
+  .sx-legend i{display:inline-block;width:32px;height:0;border-top:2px solid var(--ac)}
+  .sx-seg{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--bd);border-radius:999px;background:var(--cd)}
+  .sx:not(.sx-js) .sx-seg,.sx:not(.sx-js) .sx-hint{display:none}
+  .sx-seg button{min-height:44px;padding:0 18px;border:0;border-radius:999px;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.04em;background:transparent;color:var(--mu)}
+  .sx-seg button[aria-pressed="true"]{background:var(--ac);color:#FFFFFF}
+  [data-theme="dark"] .sx-seg button[aria-pressed="true"]{color:#111315}
+  .sx-grid{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;align-items:start}
+  .sx-card{position:relative;background:var(--cd);border:1px solid var(--bd);border-top:3px solid var(--ac);border-radius:8px;padding:28px 24px 30px;display:grid;grid-template-columns:1fr;gap:16px 18px;align-content:start;transition:box-shadow .25s,opacity .3s,border-color .25s}
+  .sx-card:hover,.sx-card:focus-within{box-shadow:0 16px 40px rgba(0,0,0,.12);border-color:var(--ac)}
+  .sx-dim .sx-card:not(.is-open) .sx-icon{opacity:.4}
+  .sx-icon{width:112px;height:112px;justify-self:center;position:relative;z-index:1;background:var(--cd);transition:opacity .3s}
+  .sx-body{min-width:0;position:relative;z-index:1}
+  .sx-card h3{margin:0}
+  .sx-hd{display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%;min-height:44px;padding:0;border:0;background:none;color:var(--tx);text-align:left;cursor:pointer;font:inherit}
+  .sx-name{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;letter-spacing:.03em;text-transform:uppercase;overflow-wrap:anywhere}
+  .sx-layer{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ac)}
+  .sx-hint{margin-top:6px;font-size:14px;font-weight:500;color:var(--mu)}
+  .sx-more{margin-top:14px}
+  .sx-more[hidden]{display:none}
+  .sx-more p{margin:0 0 12px;font-size:15px;line-height:1.6;color:var(--mu)}
+  .sx-more ul{list-style:none;margin:0 0 16px;padding:0;font-size:14px;line-height:1.5;color:var(--tx)}
+  .sx-more li{padding:6px 0;border-bottom:1px solid var(--bd)}
+  .sx-more li:last-child{border-bottom:0}
+  .sx-more a,.sx-cta2{font-weight:600;color:var(--ac);text-decoration:underline;text-underline-offset:4px}
+  .sx-ghost{position:absolute;right:16px;bottom:4px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:72px;line-height:1;color:var(--gh);pointer-events:none}
+  .sx-gl{position:absolute;pointer-events:none;height:0;top:44px;left:calc((100% - 72px)/8);right:calc((100% - 72px)/8)}
+  .sx-gl.b{z-index:2;border-top:1.5px dashed var(--st);opacity:.4}
+  .sx-gl.a{z-index:3;border-top:2px solid var(--ac);transform-origin:left center;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+  .sx-js:not(.is-con) .sx-gl.a{transform:scaleX(0)}
+  .sx-gl.c2{display:none}
+  .sx-cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:32px}
+  .sx-btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:6px;background:var(--cr);color:#FFFFFF!important;font-weight:600;font-size:16px;text-decoration:none}
+  .sx-cta2{display:inline-flex;align-items:center;min-height:48px;font-size:16px}
+  .sx-note{font-size:14px;color:var(--mu)}
+  .sx button:focus-visible,.sx a:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+  .sx-ic{width:100%;height:100%;overflow:visible;display:block}
+  .sx-ic *{fill:none;stroke:var(--st);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;transition:stroke .4s,fill .4s,opacity .4s,transform .5s ease,stroke-dashoffset 1.1s ease,stroke-width .3s}
+  .sx-ic .d{stroke-dasharray:1;stroke-dashoffset:0}
+  .sx-js:not(.is-drawn) .sx-ic .d{stroke-dashoffset:1}
+  .sx-ic .a,.is-act .sx-ic .hl{stroke:var(--ac)}
+  .sx-ic .x{opacity:0}
+  .is-act .sx-ic .x{opacity:1}
+  .sx-ic .zn{stroke-dasharray:2 3;opacity:.55}
+  .sx-ic .sn{fill:var(--ac);stroke:var(--ac)}
+  .sx-js:not(.is-con) .sx-ic .sn{fill:var(--cd);stroke:var(--st)}
+  .sx-ic .stop{stroke:var(--stp);stroke-width:2}
+  .is-act .sx-ic .lk{transform:none!important}
+  .is-act .sx-ic .bd{stroke-width:2.2}
+  .sx-ic .run{stroke:var(--ac);stroke-width:2.6;stroke-dasharray:.14 1;stroke-dashoffset:.14}
+  .is-act .sx-ic .run{animation:sx-run 1.5s linear 2}
+  .is-act .sx-ic .spin{animation:sx-spin 1.3s ease-in-out 1}
+  @keyframes sx-run{from{stroke-dashoffset:.14}to{stroke-dashoffset:-1}}
+  @keyframes sx-spin{to{transform:rotate(360deg)}}
+  @media (max-width:1100px){
+    .sx-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+    .sx-card{grid-template-columns:72px 1fr;padding:24px}
+    .sx-icon{width:72px;height:72px;justify-self:start}
+    .sx-gl,.sx-gl.c2{display:none}
+    .sx-card::before,.sx-card::after{content:'';position:absolute;left:59px;top:-24px;bottom:-24px;width:0;pointer-events:none;z-index:0}
+    .sx-card::before{border-left:1.5px dashed var(--st);opacity:.4}
+    .sx-card::after{border-left:2px solid var(--ac);transform-origin:center top;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+    .sx-js:not(.is-con) .sx-card::after{transform:scaleY(0)}
+    .sx-card:nth-of-type(-n+2)::before,.sx-card:nth-of-type(-n+2)::after{top:0}
+    .sx-card:nth-of-type(n+3)::before,.sx-card:nth-of-type(n+3)::after{bottom:0}
+  }
+  @media (max-width:600px){
+    .sx-grid{grid-template-columns:1fr}
+    .sx-card:nth-of-type(n)::before,.sx-card:nth-of-type(n)::after{top:-24px;bottom:-24px}
+    .sx-card:first-of-type::before,.sx-card:first-of-type::after{top:0}
+    .sx-card:last-of-type::before,.sx-card:last-of-type::after{bottom:0}
+  }
+  @media (prefers-reduced-motion:reduce){.sx-ic *,.sx-card,.sx-card::after,.sx-icon,.sx-gl{transition:none!important;animation:none!important}}
 </style>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5aaf0101fb0b4928913cfad3aabf958b"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
@@ -2154,56 +2232,129 @@ html:not([data-theme="dark"]) .hiw-anim {        /* paper follows: drop the fade
     <p class="section-lead" style="margin-bottom:0;">Most firms sell tools or give high-level advice. RETACH focuses on execution — identifying real issues, fixing configurations, and aligning your technology with your business needs.</p>
   </div>
 
-  <div class="framework-grid">
-    <div class="framework-card">
-      <span class="framework-letter">S</span>
-      <div class="framework-pillar">Systems</div>
-      <div class="framework-sub">Foundation Layer</div>
-      <p class="framework-desc">Establishing secure, well-governed enterprise systems that form the backbone of your digital operations.</p>
-      <ul class="framework-points">
-        <li>ERP &amp; business system hardening</li>
-        <li>Identity &amp; access management</li>
-        <li>Endpoint configuration &amp; control</li>
-        <li>Asset inventory &amp; lifecycle management</li>
-      </ul>
+  <div class="sx" id="sins-pillars">
+    <div class="sx-bar">
+      <div class="sx-legend"><i aria-hidden="true"></i><span>Governance runs through every layer.</span></div>
+      <div class="sx-seg" role="group" aria-label="Framework view">
+        <button type="button" data-sx="off" aria-pressed="true">Disconnected</button>
+        <button type="button" data-sx="on" aria-pressed="false">Connected</button>
+      </div>
     </div>
-    <div class="framework-card">
-      <span class="framework-letter">I</span>
-      <div class="framework-pillar">Infrastructure</div>
-      <div class="framework-sub">Operational Layer</div>
-      <p class="framework-desc">Securing the underlying infrastructure that supports all your business services and applications.</p>
-      <ul class="framework-points">
-        <li>Cloud security posture management</li>
-        <li>Server hardening &amp; configuration</li>
-        <li>Backup &amp; disaster recovery design</li>
-        <li>Hybrid environment governance</li>
-      </ul>
+    <div class="sx-grid">
+    <span class="sx-gl b" aria-hidden="true"></span><span class="sx-gl a" aria-hidden="true"></span>
+    <span class="sx-gl b c2" aria-hidden="true"></span><span class="sx-gl a c2" aria-hidden="true"></span>
+    <article class="sx-card" data-pillar="systems">
+      <div class="sx-icon"><svg class="sx-ic" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle class="sn" cx="32" cy="8" r="3"></circle><path class="d" pathLength="1" d="M32 11V34.5"></path><g class="lk" style="transform:translate(-2px,-2px)"><rect class="d" pathLength="1" x="10" y="18" width="16" height="13" rx="2"></rect><circle class="d" pathLength="1" cx="18" cy="22.6" r="2"></circle><path class="d" pathLength="1" d="M14.6 28c.9-1.5 2.1-2.2 3.4-2.2s2.5.7 3.4 2.2"></path></g><g class="lk" style="transform:translate(2px,-2px)"><rect class="d" pathLength="1" x="38" y="18" width="16" height="13" rx="2"></rect><path class="d" pathLength="1" d="M42 21.5h8v5.5h-8zM44.5 29h3"></path></g><g class="lk" style="transform:translate(-2px,2px)"><rect class="d" pathLength="1" x="10" y="45" width="16" height="13" rx="2"></rect><path class="d" pathLength="1" d="M14 50h8M14 53.5h5"></path></g><g class="lk" style="transform:translate(2px,2px)"><rect class="d" pathLength="1" x="38" y="45" width="16" height="13" rx="2"></rect><path class="d" pathLength="1" d="M42 49.5h8M42 53.5h8M46 49.5v4"></path></g><path class="d hl" pathLength="1" d="M26.8 31.8l2.6 3.1M37.2 31.8l-2.6 3.1M26.8 44.2l2.6-3.1M37.2 44.2l-2.6-3.1"></path><circle class="d a" pathLength="1" cx="32" cy="38" r="3.5"></circle></svg></div>
+      <div class="sx-body">
+        <h3><button class="sx-hd" type="button" aria-expanded="false" aria-controls="sx-more-systems"><span class="sx-name">Systems</span><span class="sx-layer">Foundation Layer</span><span class="sx-hint">View services +</span></button></h3>
+        <div class="sx-more" id="sx-more-systems">
+          <p>Establishing secure, well-governed enterprise systems that form the backbone of your digital operations.</p>
+          <ul><li>ERP &amp; business system hardening</li><li>Identity &amp; access management</li><li>Endpoint configuration &amp; control</li><li>Asset inventory &amp; lifecycle management</li></ul>
+          <a href="https://retach.tech/quote.html">Ask about Systems &rarr;</a>
+        </div>
+      </div>
+      <span class="sx-ghost" aria-hidden="true">S</span>
+    </article>
+    <article class="sx-card" data-pillar="infrastructure">
+      <div class="sx-icon"><svg class="sx-ic" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle class="sn" cx="32" cy="8" r="3"></circle><path class="d" pathLength="1" d="M32 11V50"></path><rect class="d" pathLength="1" x="8" y="50" width="48" height="7" rx="2"></rect><rect class="d" pathLength="1" x="12" y="30" width="15" height="20" rx="1.5"></rect><path class="d" pathLength="1" d="M15.5 35h8M15.5 39.5h8M15.5 44h4"></path><path class="d" pathLength="1" d="M38 28a4 4 0 0 1 .4-8a6 6 0 0 1 11.4-1.2a4.6 4.6 0 0 1 1.2 9.2z"></path><path class="d" pathLength="1" d="M45 28.5v8M45 43v7"></path><circle class="d a" pathLength="1" cx="45" cy="40" r="3"></circle><g class="spin" style="transform-origin:45px 40px"><path class="d hl" pathLength="1" d="M52 40a7 7 0 1 1-2.05-4.95"></path><path class="hl" d="M47.7 35.05H49.95V32.8"></path></g></svg></div>
+      <div class="sx-body">
+        <h3><button class="sx-hd" type="button" aria-expanded="false" aria-controls="sx-more-infrastructure"><span class="sx-name">Infrastructure</span><span class="sx-layer">Operational Layer</span><span class="sx-hint">View services +</span></button></h3>
+        <div class="sx-more" id="sx-more-infrastructure">
+          <p>Securing the underlying infrastructure that supports all your business services and applications.</p>
+          <ul><li>Cloud security posture management</li><li>Server hardening &amp; configuration</li><li>Backup &amp; disaster recovery design</li><li>Hybrid environment governance</li></ul>
+          <a href="https://retach.tech/quote.html">Ask about Infrastructure &rarr;</a>
+        </div>
+      </div>
+      <span class="sx-ghost" aria-hidden="true">I</span>
+    </article>
+    <article class="sx-card" data-pillar="network">
+      <div class="sx-icon"><svg class="sx-ic" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle class="sn" cx="32" cy="8" r="3"></circle><path class="d" pathLength="1" d="M32 11v6"></path><rect class="d hl bd" pathLength="1" x="8" y="17" width="48" height="39" rx="6"></rect><path class="zn" d="M24 21v31M40 21v31"></path><circle class="d" pathLength="1" cx="16" cy="29" r="2.5"></circle><circle class="d" pathLength="1" cx="16" cy="45" r="2.5"></circle><circle class="d" pathLength="1" cx="32" cy="37" r="2.5"></circle><circle class="d" pathLength="1" cx="48" cy="29" r="2.5"></circle><circle class="d" pathLength="1" cx="48" cy="45" r="2.5"></circle><path class="d" pathLength="1" d="M16 31.5v11M48 31.5v11"></path><path class="d a" pathLength="1" d="M18.2 43.9L29.8 38.1M34.2 35.9L45.8 30.1"></path><path class="run x" pathLength="1" d="M16 45L32 37L48 29"></path><path class="x hl" d="M18.4 29.6l3.6.8"></path><path class="x stop" d="M24 26.5v6"></path></svg></div>
+      <div class="sx-body">
+        <h3><button class="sx-hd" type="button" aria-expanded="false" aria-controls="sx-more-network"><span class="sx-name">Network</span><span class="sx-layer">Connectivity Layer</span><span class="sx-hint">View services +</span></button></h3>
+        <div class="sx-more" id="sx-more-network">
+          <p>Designing and protecting the communication fabric that connects your people, systems, and data.</p>
+          <ul><li>Network segmentation &amp; zoning</li><li>Perimeter defense &amp; firewall policy</li><li>Secure remote access (VPN/Zero Trust)</li><li>Traffic monitoring &amp; anomaly detection</li></ul>
+          <a href="https://retach.tech/quote.html">Ask about Network &rarr;</a>
+        </div>
+      </div>
+      <span class="sx-ghost" aria-hidden="true">N</span>
+    </article>
+    <article class="sx-card" data-pillar="security">
+      <div class="sx-icon"><svg class="sx-ic" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle class="sn" cx="32" cy="8" r="3"></circle><path class="d" pathLength="1" d="M32 11v3"></path><path class="d" pathLength="1" d="M32 14l17 6v13c0 10.5-7.2 18-17 22c-9.8-4-17-11.5-17-22V20z"></path><path class="d hl" pathLength="1" d="M32 20.5l11 3.9v8.6c0 7-4.7 12-11 14.8c-6.3-2.8-11-7.8-11-14.8v-8.6z"></path><path class="d a" pathLength="1" d="M25.5 29.5l1.5 1.5 2.5-3M25.5 35l1.5 1.5 2.5-3"></path><path class="d" pathLength="1" d="M31.5 29.5h7M31.5 35h7M31.5 40.5h4.5"></path><path class="x a" d="M25.5 40.5l1.5 1.5 2.5-3"></path></svg></div>
+      <div class="sx-body">
+        <h3><button class="sx-hd" type="button" aria-expanded="false" aria-controls="sx-more-security"><span class="sx-name">Security</span><span class="sx-layer">Protection Layer</span><span class="sx-hint">View services +</span></button></h3>
+        <div class="sx-more" id="sx-more-security">
+          <p>Building the policies, people, and processes that sustain security outcomes over time.</p>
+          <ul><li>Security policy &amp; procedure development</li><li>Risk assessment &amp; treatment</li><li>Compliance program management</li><li>Awareness training &amp; culture</li></ul>
+          <a href="https://retach.tech/quote.html">Ask about Security &rarr;</a>
+        </div>
+      </div>
+      <span class="sx-ghost" aria-hidden="true">S</span>
+    </article>
     </div>
-    <div class="framework-card">
-      <span class="framework-letter">N</span>
-      <div class="framework-pillar">Network</div>
-      <div class="framework-sub">Connectivity Layer</div>
-      <p class="framework-desc">Designing and protecting the communication fabric that connects your people, systems, and data.</p>
-      <ul class="framework-points">
-        <li>Network segmentation &amp; zoning</li>
-        <li>Perimeter defense &amp; firewall policy</li>
-        <li>Secure remote access (VPN/Zero Trust)</li>
-        <li>Traffic monitoring &amp; anomaly detection</li>
-      </ul>
-    </div>
-    <div class="framework-card">
-      <span class="framework-letter">S</span>
-      <div class="framework-pillar">Security</div>
-      <div class="framework-sub">Governance Layer</div>
-      <p class="framework-desc">Building the policies, people, and processes that sustain security outcomes over time.</p>
-      <ul class="framework-points">
-        <li>Security policy &amp; procedure development</li>
-        <li>Risk assessment &amp; treatment</li>
-        <li>Compliance program management</li>
-        <li>Awareness training &amp; culture</li>
-      </ul>
+    <div class="sx-cta">
+      <a class="sx-btn" href="https://retach.tech/quote.html">Book Consultation</a>
+      <a class="sx-cta2" href="/sins-scanner.html?src=pillars">Get your free S.I.N.S. score &rarr;</a>
+      <span class="sx-note">Free &middot; 25 questions &middot; runs in your browser</span>
     </div>
   </div>
+<script>
+/* S.I.N.S. interactive pillars (approved 2026-12-03) */
+(function () {
+  var sx = document.getElementById('sins-pillars');
+  if (!sx) return;
+  sx.classList.add('sx-js');
+  var cards = [].slice.call(sx.querySelectorAll('.sx-card'));
+  var bOn = sx.querySelector('[data-sx="on"]'), bOff = sx.querySelector('[data-sx="off"]');
+  var userSet = false;
+  function setCon(on) {
+    sx.classList.toggle('is-con', on);
+    bOn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    bOff.setAttribute('aria-pressed', on ? 'false' : 'true');
+  }
+  bOn.addEventListener('click', function () { userSet = true; sx.classList.add('is-drawn'); setCon(true); });
+  bOff.addEventListener('click', function () { userSet = true; sx.classList.add('is-drawn'); setCon(false); });
+  function closeAll() {
+    cards.forEach(function (c) {
+      c.classList.remove('is-open', 'is-act');
+      c.querySelector('.sx-more').hidden = true;
+      c.querySelector('.sx-hd').setAttribute('aria-expanded', 'false');
+      c.querySelector('.sx-hint').textContent = 'View services +';
+    });
+  }
+  closeAll();
+  cards.forEach(function (card) {
+    var hd = card.querySelector('.sx-hd');
+    card.addEventListener('mouseenter', function () { card.classList.add('is-act'); });
+    card.addEventListener('mouseleave', function () { if (!card.classList.contains('is-open')) card.classList.remove('is-act'); });
+    hd.addEventListener('click', function () {
+      var open = !card.classList.contains('is-open');
+      closeAll();
+      if (open) {
+        card.classList.add('is-open', 'is-act');
+        card.querySelector('.sx-more').hidden = false;
+        hd.setAttribute('aria-expanded', 'true');
+        card.querySelector('.sx-hint').textContent = 'Hide services −';
+      }
+      sx.classList.toggle('sx-dim', open);
+      sx.classList.add('is-drawn');
+    });
+  });
+  var rm = false;
+  try { rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  function start() {
+    if (rm) { sx.classList.add('is-drawn'); setCon(true); return; }
+    setTimeout(function () { sx.classList.add('is-drawn'); }, 200);
+    setTimeout(function () { if (!userSet) setCon(true); }, 1800);
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { start(); io.disconnect(); }
+    }, { threshold: 0.1 });
+    io.observe(sx);
+  } else { start(); }
+})();
+</script>
 
   <div class="framework-positioning">
     <div class="positioning-item">
