@@ -389,7 +389,7 @@ div.tc div.tf.lk{color:#5e6b62}
     <p class="hsub">The RETACH CRQ Engine translates your S.I.N.S. posture into <strong>Expected Annual Loss</strong> — scenario by scenario, pillar by pillar. Run a live OSINT surface scan. Get a board-ready financial risk model in minutes.</p>
     <div class="hpills">
       <span class="hpill a">ISO 27005 risk model</span>
-      <span class="hpill a">Kenya-calibrated benchmarks</span>
+      <span class="hpill a">Anchored to Kenyan survey data</span>
       <span class="hpill a">Live DNS + SSL + breach OSINT</span>
       <span class="hpill a">EAL in KES + USD</span>
       <span class="hpill">Serianu / CBK data</span>
@@ -737,7 +737,43 @@ const BL_BLEND_PROV={v:0.50,src:'50/50 blend: RETACH expert-judgment prior + Ser
 const SUM_BL=SCS.reduce((a,d)=>a+d.bL,0);
 // Sector loss-dispersion sigma (Lognormal tail width) — mirrors KRI display.
 function sig(inp){const s=SECTS[inp.sec];return s.ci?1.10:inp.sec==='fintech'?0.95:inp.sec==='govt'?0.65:0.80;}
-const Z75=0.6744898,Z95=1.6448536;   // standard-normal quantiles for loss bands
+// ── Loss bands: fixed-seed simulation of the compound Poisson–Lognormal ──
+// Replaces the moment-matched single-lognormal shortcut, which understated p95 by
+// ~7-39% (worst for strong-control, low-frequency profiles). Same distribution as
+// the EAL model (Poisson count x Lognormal severity, per scenario, summed); only
+// the way p75/p95 are read off has changed. EAL itself is untouched (exact mean).
+// Precision: P(no incident) = exp(-total lambda) is exact; only years with >=1
+// event are simulated (stratified, zero-truncated Poisson), so low-frequency
+// profiles are not left to sampling noise. Deterministic: seeded per simulated
+// year, so the same inputs always give the same bands and sliders do not jitter.
+const SIM_YEARS=50000, SIM_SEED=20261214;
+function mulb(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function simBands(scs,sg){
+  const M=SIM_YEARS,k=Math.exp(sg*sg/2);
+  let Lam=0,mean=0;
+  for(const d of scs){Lam+=d.lam;mean+=d.lam*d.med*k;}
+  if(!(Lam>0))return {p75:0,p95:0,mean:0,p0:1};
+  const P0=Math.exp(-Lam),cum=[];let acc=0;
+  for(const d of scs){acc+=d.lam;cum.push(acc);}
+  const yrs=new Float64Array(M);
+  for(let y=0;y<M;y++){
+    const r=mulb(SIM_SEED+y*131);
+    const up=P0+(1-P0)*((y+r())/M);          // stratified draw, conditional on >=1 event
+    let n=0,p=P0,c=P0;
+    while(up>c&&n<80){n++;p*=Lam/n;c+=p;}
+    if(n<1)n=1;
+    let tot=0;
+    for(let j=0;j<n;j++){
+      const v=r()*Lam;let i=0;while(i<cum.length-1&&v>cum[i])i++;
+      const u1=r()||1e-12,u2=r();
+      tot+=scs[i].med*Math.exp(sg*Math.sqrt(-2*Math.log(u1))*Math.cos(6.283185307179586*u2));
+    }
+    yrs[y]=tot;
+  }
+  yrs.sort();
+  const q=pr=>pr<=P0?0:yrs[Math.min(M-1,Math.floor((pr-P0)/(1-P0)*M))];
+  return {p75:q(0.75),p95:q(0.95),mean:mean,p0:P0};
+}
 function sc(inp){
   const s=SECTS[inp.sec],{rF}=rm(inp),sg=sig(inp),k=Math.exp(sg*sg/2); // median->mean factor
   return SCS.map(d=>{
@@ -821,14 +857,13 @@ function calc(){
   const cred=credibility(eal,s,inp);
   const headEAL=CRED.HEADLINE==='cred'?cred.ealCred:eal;
   // ── Aggregate annual-loss distribution (compound Poisson–Lognormal) ──
-  // Moment-match to a single Lognormal for p75/p95 loss bands: transparent,
-  // auditable, no simulation. Monte Carlo reserved for the paid tier.
-  // Bands are centred on the credibility-weighted headline (headEAL).
-  const aggMean=scs.reduce((a,d)=>a+d.lam*d.esev,0);        // = eal (bottom-up mean)
-  const aggVar =scs.reduce((a,d)=>a+d.lam*d.m2,0);          // Var = Σ λ·E[X²] (compound Poisson)
-  const sA=Math.sqrt(Math.log(1+aggVar/((aggMean*aggMean)||1)));
-  const muA=Math.log((headEAL)||1)-sA*sA/2;
-  const p75=Math.exp(muA+Z75*sA), p95=Math.exp(muA+Z95*sA);
+  // p75/p95 are read from a fixed-seed simulation of 50,000 model years. The simulated
+  // distribution is scaled so its mean equals the credibility-weighted headline EAL
+  // (bands are centred on headEAL, as before). Scenario-level and client-data
+  // simulation, sensitivity runs and tail studies remain paid-tier work.
+  const sim=simBands(scs,sig(inp));
+  const bandScale=sim.mean>0?headEAL/sim.mean:1;
+  const p75=sim.p75*bandScale, p95=sim.p95*bandScale;
   const wc=p95;
   const pz=Math.round(cred.Z*100);
   const pct=(headEAL/inp.rev*100).toFixed(1);
@@ -845,7 +880,7 @@ function calc(){
   document.getElementById('ocred').className='mv '+(pz>=80?'g':pz>=60?'a':'');
   document.getElementById('ocredsub').textContent=cred.tier+' · n '+cred.n.toFixed(1);
   document.getElementById('owc').textContent=fk(wc);
-  document.getElementById('owcsub').textContent='p95 · typical bad year (p75) '+fk(p75);
+  document.getElementById('owcsub').textContent=p75>0?('p95 · typical bad year (p75) '+fk(p75)):'p95 · in most years no loss is expected';
   const sel=document.getElementById('osins');
   sel.textContent=ss; sel.className='mv '+sc2;
   document.getElementById('osinsvd').textContent=svd;

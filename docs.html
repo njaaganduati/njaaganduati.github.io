@@ -937,7 +937,7 @@ html[data-theme="dark"] a.sidebar-link.spy-active, html[data-theme="dark"] a.sid
           <div class="step-num">04</div>
           <div class="step-body">
             <div class="step-title">Model the distribution (Poisson-Lognormal)</div>
-            <div class="step-desc">The EAL is the mean of a loss distribution, not a guarantee. Real losses follow a lognormal distribution — most years are cheaper than average, but occasionally an event is catastrophic. We use a compound Poisson-Lognormal model with sector-specific dispersion constants (σ) calibrated from Serianu and Zurich emerging markets data. The 75th and 95th percentile bands are derived by moment-matching the aggregate loss distribution across all six scenarios to a single lognormal curve, centred on the credibility-weighted headline EAL — an analytical (closed-form) method, not a Monte Carlo simulation; full Monte Carlo simulation is reserved for the paid tier. This gives you the mean (Expected), 75th percentile (Adverse), and 95th percentile (Severe/Worst-Case) loss figures.</div>
+            <div class="step-desc">The EAL is the mean of a loss distribution, not a guarantee. Real losses follow a lognormal distribution — most years are cheaper than average, but occasionally an event is catastrophic. We use a compound Poisson-Lognormal model with sector-specific dispersion constants (σ) calibrated from Serianu and Zurich emerging markets data. The 75th and 95th percentile bands are read from a fixed-seed simulation of 50,000 model years of this same distribution (Poisson event counts and lognormal severities across all six scenarios), scaled so that its mean equals the credibility-weighted headline EAL. The seed is fixed, so the same inputs always give the same bands. In profiles where most years carry no incident, the 75th percentile is nil and the engine says so rather than showing a figure. Extended simulation on your own measured data is part of a paid assessment. This gives you the mean (Expected), 75th percentile (Adverse), and 95th percentile (Severe/Worst-Case) loss figures.</div>
           </div>
         </li>
         <li class="step-item">
@@ -972,8 +972,8 @@ html[data-theme="dark"] a.sidebar-link.spy-active, html[data-theme="dark"] a.sid
         <tbody>
           <tr>
             <td class="td-label">Frequency from published data</td>
-            <td>National Poisson base rate from Serianu 2024/25 (37% incident prevalence, converted to a rate); sector multipliers from CBK and CA Kenya sector reports</td>
-            <td class="td-caveat">Historical frequency does not guarantee future attack rates. Threat actors evolve.</td>
+            <td>National Poisson base rate from the Kenya survey in Serianu 2024/25 (280 responses; 37% reported an incident, converted to a rate); sector multipliers from CBK and CA Kenya sector reports</td>
+            <td class="td-caveat">Historical frequency does not guarantee future attack rates. Threat actors evolve. The survey sample is weighted towards financial services (32%) and ICT and telecom (21%), the sectors that reported the most incidents, so the national base rate may sit above a true all-sector rate; sector multipliers are applied on top of it.</td>
           </tr>
           <tr>
             <td class="td-label">Severity as % of revenue</td>
@@ -999,6 +999,11 @@ html[data-theme="dark"] a.sidebar-link.spy-active, html[data-theme="dark"] a.sid
             <td class="td-label">Loss distribution shape (σ)</td>
             <td>Lognormal distribution; sector dispersion (σ) calibrated to Serianu and Zurich emerging markets data. CI sectors use σ = 1.10 — the highest constant, reflecting nation-state threat exposure and OT/IT risk.</td>
             <td class="td-caveat">Not derived from RETACH's own claims dataset yet. Improves as the RETACH Risk Ledger™ grows.</td>
+          </tr>
+          <tr>
+            <td class="td-label">Data credibility (Z)</td>
+            <td>Z = n ÷ (n + 7), where n counts the evidence behind your inputs: 1 for each of the four S.I.N.S. sub-scores, 0.5 for each of the four control answers, 0.5 for headcount, 0.5 if an ODPC status is declared, 6 for a completed live OSINT scan and 24 for verified evidence from an assessment. The constant 7 is a calibration setting. The headline EAL blends your own estimate with a sector reference value (the geometric mean of the sector's loss band): the higher Z, the more weight on your own estimate, and a sector source of low confidence shifts weight towards your own figures rather than lowering the loss. Typical values: about 0.5 when self-reported, about 0.65 after the OSINT scan, about 0.84 with verified evidence.</td>
+            <td class="td-caveat">Z measures how much evidence supports the inputs, not how accurate the result is. The constant 7 is not yet fitted to RETACH client data.</td>
           </tr>
           <tr>
             <td class="td-label">Single-organisation scope</td>
